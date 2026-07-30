@@ -9,13 +9,15 @@ import com.polysolve.model.PolynomialParser;
  * It receives requests from the GUI, performs the required
  * polynomial operations, and returns the results.
  * This keeps the GUI and business logic separate.
- 
-*/
+
+ */
 public class PolySolveController {
 
     public Polynomial parse(String rawInput) {
         return PolynomialParser.parse(rawInput);
     }
+
+    public int degree(String rawA) { return parse(rawA).degree();}
 
     public Polynomial add(String rawA, String rawB) {
         return parse(rawA).add(parse(rawB));

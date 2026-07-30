@@ -11,8 +11,8 @@ import java.awt.*;
  * AlgebraPanel
  * VIEW component for add / subtract / multiply operations on two
  * polynomials.
- 
-*/
+
+ */
 public class AlgebraPanel extends JPanel {
 
     private final PolySolveController controller;
@@ -43,11 +43,12 @@ public class AlgebraPanel extends JPanel {
         panel.add(fieldRow("Polynomial B", fieldB));
         panel.add(Box.createVerticalStrut(14));
 
-        JPanel buttonRow = new JPanel(new GridLayout(1, 3, 10, 0));
+        JPanel buttonRow = new JPanel(new GridLayout(1, 4, 10, 0));
         buttonRow.setBackground(Theme.BACKGROUND);
         buttonRow.add(makeButton("A + B", e -> compute(Op.ADD)));
         buttonRow.add(makeButton("A - B", e -> compute(Op.SUBTRACT)));
         buttonRow.add(makeButton("A x B", e -> compute(Op.MULTIPLY)));
+        buttonRow.add(makeButton("Degree(A)",e -> compute(Op.DEGREE)));
         panel.add(buttonRow);
 
         return panel;
@@ -72,7 +73,7 @@ public class AlgebraPanel extends JPanel {
         return card;
     }
 
-    private enum Op { ADD, SUBTRACT, MULTIPLY }
+    private enum Op { ADD, SUBTRACT, MULTIPLY, DEGREE }
 
     private void compute(Op op) {
         try {
@@ -87,6 +88,10 @@ public class AlgebraPanel extends JPanel {
                     result = controller.subtract(fieldA.getText(), fieldB.getText());
                     symbol = "A - B = ";
                     break;
+                case DEGREE:
+                    int degree = controller.degree(fieldA.getText());
+                    showResult("Degree(A) = " + degree, false);
+                    return;
                 default:
                     result = controller.multiply(fieldA.getText(), fieldB.getText());
                     symbol = "A x B = ";
